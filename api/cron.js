@@ -83,8 +83,10 @@ module.exports = async (req, res) => {
         console.log(`Bukan waktu Imsak atau Magrib. (Imsak: ${jadwalHariIni.imsak} WITA, Magrib: ${jadwalHariIni.magrib} WITA)`);
         return res.status(200).json({
             status: 'success',
-            message: `Bukan waktu Imsak atau Magrib. Imsak: ${jadwalHariIni.imsak} WITA, Magrib: ${jadwalHariIni.magrib} WITA`,
-            waktu_sekarang: currentTime
+            message: `Cron job berjalan. Saat ini jam ${currentTime} WITA, tanggal ${currentDate}. Puasa hari ke-${jadwalHariIni.hari}. Belum waktunya Imsak (${jadwalHariIni.imsak}) atau Magrib (${jadwalHariIni.magrib}).`,
+            waktu_sekarang: currentTime,
+            tanggal: currentDate,
+            puasa_hari_ke: jadwalHariIni.hari
         });
     }
 };
