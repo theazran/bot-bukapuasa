@@ -5,11 +5,5 @@
             "src": "api/**/*.js",
             "use": "@vercel/node"
         }
-    ],
-    "crons": [
-        {
-            "path": "/api/cron",
-            "schedule": "* * * * *"
-        }
     ]
 }
